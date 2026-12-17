@@ -72,8 +72,8 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: Rotor_Spinner_L|Rotor_Spinner_LAction.003
-      takeName: Rotor_Spinner_L|Rotor_Spinner_LAction.003
+      name: Rotor_Spinner_R|Rotor_Spinner_LAction.003
+      takeName: Rotor_Spinner_R|Rotor_Spinner_LAction.003
       internalID: -1868143052462768657
       firstFrame: 0
       lastFrame: 60
@@ -103,65 +103,7 @@ ModelImporter:
     - serializedVersion: 16
       name: Rotor_Spinner_L|Rotor_Spinner_RAction.003
       takeName: Rotor_Spinner_L|Rotor_Spinner_RAction.003
-      internalID: 5488552396809395442
-      firstFrame: 0
-      lastFrame: 60
-      wrapMode: 0
-      orientationOffsetY: 0
-      level: 0
-      cycleOffset: 0
-      loop: 0
-      hasAdditiveReferencePose: 0
-      loopTime: 1
-      loopBlend: 0
-      loopBlendOrientation: 0
-      loopBlendPositionY: 0
-      loopBlendPositionXZ: 0
-      keepOriginalOrientation: 0
-      keepOriginalPositionY: 1
-      keepOriginalPositionXZ: 0
-      heightFromFeet: 0
-      mirror: 0
-      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
-      curves: []
-      events: []
-      transformMask: []
-      maskType: 3
-      maskSource: {instanceID: 0}
-      additiveReferencePoseFrame: 0
-    - serializedVersion: 16
-      name: Rotor_Spinner_R|Rotor_Spinner_LAction.003
-      takeName: Rotor_Spinner_R|Rotor_Spinner_LAction.003
-      internalID: -397119573418652941
-      firstFrame: 0
-      lastFrame: 60
-      wrapMode: 0
-      orientationOffsetY: 0
-      level: 0
-      cycleOffset: 0
-      loop: 0
-      hasAdditiveReferencePose: 0
-      loopTime: 1
-      loopBlend: 0
-      loopBlendOrientation: 0
-      loopBlendPositionY: 0
-      loopBlendPositionXZ: 0
-      keepOriginalOrientation: 0
-      keepOriginalPositionY: 1
-      keepOriginalPositionXZ: 0
-      heightFromFeet: 0
-      mirror: 0
-      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
-      curves: []
-      events: []
-      transformMask: []
-      maskType: 3
-      maskSource: {instanceID: 0}
-      additiveReferencePoseFrame: 0
-    - serializedVersion: 16
-      name: Rotor_Spinner_R|Rotor_Spinner_RAction.003
-      takeName: Rotor_Spinner_R|Rotor_Spinner_RAction.003
-      internalID: -242654894185385255
+      internalID: 1654992199890922174
       firstFrame: 0
       lastFrame: 60
       wrapMode: 0
