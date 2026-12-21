@@ -49408,6 +49408,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 683622043}
+  - component: {fileID: 683622046}
+  - component: {fileID: 683622045}
+  - component: {fileID: 683622047}
+  - component: {fileID: 683622044}
   m_Layer: 0
   m_Name: Checkpoint_01_ScrapyardSpawn
   m_TagString: Untagged
@@ -49430,6 +49434,76 @@ Transform:
   m_Children: []
   m_Father: {fileID: 555523678}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &683622044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 683622042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3ef5aba945c53046a0756552294b4f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CutSceneTrigger
+  cutsceneClip: {fileID: 32900000, guid: 347152fd9811a8a49a57ac00fbe7aae9, type: 3}
+  disableAfterPlay: 1
+  postCutscenePrompt: 
+--- !u!65 &683622045
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 683622042}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 5, z: 5}
+  m_Center: {x: 2, y: 0, z: 0}
+--- !u!114 &683622046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 683622042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44e179b655e4c3a4cb1d892f3bd571e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CheckpointTrigger
+  checkpointTransform: {fileID: 683622043}
+--- !u!65 &683622047
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 683622042}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 5, y: 5, z: 1}
+  m_Center: {x: 0, y: 0, z: 2}
 --- !u!1 &684994254
 GameObject:
   m_ObjectHideFlags: 0
@@ -57382,7 +57456,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3ef5aba945c53046a0756552294b4f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestCutsceneTrigger
-  forestVideoClip: {fileID: 32900000, guid: 356e308a3f14bef4f850529452bd0719, type: 3}
+  cutsceneClip: {fileID: 32900000, guid: 356e308a3f14bef4f850529452bd0719, type: 3}
+  disableAfterPlay: 1
+  postCutscenePrompt: 'WASTELAND REACHED: Explore valleys, scan soil, and avoid Corpo-Drones.'
 --- !u!1 &813384577
 GameObject:
   m_ObjectHideFlags: 0
@@ -137395,7 +137471,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1867801769}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
   m_Name: 
@@ -140261,6 +140337,75 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1898561543}
   m_CullTransparentMesh: 1
+--- !u!1 &1902300551
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1902300552}
+  - component: {fileID: 1902300554}
+  - component: {fileID: 1902300553}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1902300552
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902300551}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.42713183, z: -0, w: 0.9041894}
+  m_LocalPosition: {x: -68.46, y: 1.29, z: -68.37}
+  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1902300553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902300551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3ef5aba945c53046a0756552294b4f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CutSceneTrigger
+  cutsceneClip: {fileID: 32900000, guid: 39c8dbba5bb8fe949bd8eea1b5f935db, type: 3}
+  disableAfterPlay: 1
+  postCutscenePrompt: 
+--- !u!65 &1902300554
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1902300551}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4, y: 4, z: 5}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1903677293
 GameObject:
   m_ObjectHideFlags: 0
@@ -158556,6 +158701,7 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 1902300552}
   - {fileID: 295007420}
   - {fileID: 656747196}
   - {fileID: 1544623120}

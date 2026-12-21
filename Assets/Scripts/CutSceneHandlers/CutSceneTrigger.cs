@@ -1,12 +1,24 @@
 using UnityEngine;
 using UnityEngine.Video;
 
-public class ForestCutsceneTrigger : MonoBehaviour
+[RequireComponent(typeof(Collider))]
+public class CutSceneTrigger : MonoBehaviour
 {
-    public VideoClip forestVideoClip;
+    [Header("Cutscene Settings")]
+    public VideoClip cutsceneClip;
+    public bool disableAfterPlay = true;
+
+    [Header("Optional Prompt After Video")]
+    [TextArea] public string postCutscenePrompt;
+
     private bool hasTriggered = false;
 
-    void OnTriggerEnter(Collider other)
+    private void Reset()
+    {
+        GetComponent<Collider>().isTrigger = true;
+    }
+
+    private void OnTriggerEnter(Collider other)
     {
         if (hasTriggered) return;
 
@@ -14,19 +26,24 @@ public class ForestCutsceneTrigger : MonoBehaviour
         {
             hasTriggered = true;
 
-            if (CutsceneManager.Instance != null && forestVideoClip != null)
+            if (CutsceneManager.Instance != null && cutsceneClip != null)
             {
-                CutsceneManager.Instance.PlayCutscene(forestVideoClip, () =>
+                CutsceneManager.Instance.PlayCutscene(cutsceneClip, () =>
                 {
-                    // Code executed automatically after the video finishes or is skipped!
-                    ARIEPlayerController player = other.GetComponent<ARIEPlayerController>();
-                    if (player != null)
-                        player.ShowPrompt("WASTELAND REACHED: Explore valleys, scan soil, and avoid Corpo-Drones.");
+                    if (!string.IsNullOrWhiteSpace(postCutscenePrompt))
+                    {
+                        ARIEPlayerController player = other.GetComponent<ARIEPlayerController>();
+                        if (player != null)
+                            player.ShowPrompt(postCutscenePrompt);
+                    }
 
-                    gameObject.SetActive(false);
+                    if (disableAfterPlay)
+                        gameObject.SetActive(false);
+                    else
+                        hasTriggered = false;
                 });
             }
-            else
+            else if (disableAfterPlay)
             {
                 gameObject.SetActive(false);
             }

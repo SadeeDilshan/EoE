@@ -563,7 +563,7 @@ GameObject:
   - component: {fileID: 2028527231}
   - component: {fileID: 2028527232}
   m_Layer: 0
-  m_Name: EnterForest
+  m_Name: intro
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -592,7 +592,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2028527229}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: 356e308a3f14bef4f850529452bd0719, type: 3}
+  m_VideoClip: {fileID: 32900000, guid: 1a9581d24dbf8a14abc87912ea193a56, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 383320955}
