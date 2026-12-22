@@ -16,6 +16,7 @@ public class CorpoDroneAI : MonoBehaviour
     [Header("Red Vision Cone Settings")]
     public float detectionRange = 13f;
     public float detectionAngle = 50f;
+    public float captureCooldown = 2.5f;   // Prevents draining all 3 batteries in 3 frames
     public Color alertVisionColor = new Color(1f, 0.12f, 0.12f, 0.26f);
     public Color rebootedVisionColor = new Color(0.15f, 0.95f, 0.85f, 0.18f);
 
@@ -34,6 +35,7 @@ public class CorpoDroneAI : MonoBehaviour
     private MeshRenderer visionConeRenderer;
     private Light visionSpotlight;
     private float treeDamageCooldown = 0f;
+    private float nextCaptureTime = 0f;
     private Coroutine empCoroutine;
 
     void Start()
@@ -102,7 +104,7 @@ public class CorpoDroneAI : MonoBehaviour
 
     void CheckPlayerInVisionCone()
     {
-        if (player == null) return;
+        if (player == null || Time.time < nextCaptureTime) return;
 
         ARIEPlayerController pc = player.GetComponent<ARIEPlayerController>();
         float effectiveRange = (pc != null && pc.IsCrouching) ? detectionRange * 0.65f : detectionRange;
@@ -119,8 +121,19 @@ public class CorpoDroneAI : MonoBehaviour
                 if (!Physics.Linecast(transform.position + Vector3.up * 0.5f, player.position + Vector3.up * 0.5f, out RaycastHit hit) ||
                     hit.transform == player || hit.transform.IsChildOf(player))
                 {
-                    if (pc != null)
+                    nextCaptureTime = Time.time + captureCooldown;
+
+                    if (DroneCaptureCutsceneHandler.Instance != null)
+                    {
+                        DroneCaptureCutsceneHandler.Instance.OnDroneCapture(player.gameObject, () =>
+                        {
+                            if (pc != null) pc.LoseBatteryLife();
+                        });
+                    }
+                    else if (pc != null)
+                    {
                         pc.LoseBatteryLife();
+                    }
                 }
             }
         }
